@@ -4,8 +4,6 @@
 
 ### A real-time cricket match centre with AI ✨
 
-**Built by Purva Kavathekar** 👩‍💻
-
 🔗 **Live demo:** [krikbuzz-live-d.onrender.com](https://krikbuzz-live-d.onrender.com)
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
@@ -162,6 +160,6 @@ the database. The fixes are more instances behind a load balancer, Redis pub/sub
 
 <div align="center">
 
-**Made with ❤️ by Purva Kavathekar**
+**Built by Purva Kavathekar** 👩‍💻
 
 </div>
