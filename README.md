@@ -162,6 +162,4 @@ the database. The fixes are more instances behind a load balancer, Redis pub/sub
 
 **Made with ❤️ by Purva Kavathekar**
 
-*Unofficial student project with simulated scores. Not affiliated with the IPL or any team.*
-
 </div>
