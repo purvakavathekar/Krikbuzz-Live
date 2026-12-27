@@ -1,0 +1,33 @@
+# Two app instances behind nginx, sharing Postgres and Redis (G1). Open http://localhost:8080
+x-app: &app
+  build: .
+  environment:
+    DATABASE_URL: postgres://krik:krik@db:5432/krik
+    REDIS_URL: redis://redis:6379
+    JWT_SECRET: ${JWT_SECRET:-local-dev-secret-change-me}
+    ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@krikbuzz.local}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+    LLM_API_KEY: ${LLM_API_KEY:-}
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_started }
+  restart: unless-stopped
+
+services:
+  app1: *app
+  app2: *app
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: krik, POSTGRES_PASSWORD: krik, POSTGRES_DB: krik }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: [CMD, pg_isready, -U, krik], interval: 3s, retries: 20 }
+  redis:
+    image: redis:7-alpine
+  lb:
+    image: nginx:alpine
+    ports: ['8080:80']
+    volumes: ['./nginx.conf:/etc/nginx/conf.d/default.conf:ro']
+    depends_on: [app1, app2]
+
+volumes:
+  pgdata:
